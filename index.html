@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Renma — Software Engineer Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #f9fafb; --bg-dark: #0f172a;
+      --card-light: #ffffff; --card-dark: #1e293b;
+      --accent: #3b82f6; --muted: #64748b;
+      --radius: 14px; --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      --focus: #22d3ee;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      background: var(--bg-light);
+      color: var(--bg-dark);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--card-light);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 0;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin: 0;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    .avatar:hover { transform: scale(1.05); }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2563eb; }
+
+    /* Cards */
+    .card {
+      background: var(--card-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 24px;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+    body.dark .card { background: var(--card-dark); }
+
+    /* Projects grid */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    /* Section animation */
+    .section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; text-align: center; }
+      .avatar { margin-top: 20px; }
+    }
+
+    /* Focus and accessibility */
+    a, button { outline: none; }
+    a:focus-visible, button:focus-visible {
+      box-shadow: 0 0 0 3px var(--focus);
+      border-radius: var(--radius);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .section { transition: none; transform: none; opacity: 1; }
+      .avatar { transition: none; }
+      .btn { transition: none; }
+    }
+
+    /* Media for project images */
+    .project-media {
+      border-radius: var(--radius);
+      width: 100%;
+      height: auto;
+      box-shadow: var(--shadow);
+      margin-top: 12px;
+    }
+    .grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container" style="text-align:right;">
+    <button id="theme-toggle" class="btn" aria-pressed="false" aria-label="Toggle dark theme">Toggle Theme</button>
+  </div>
+
+  <header class="hero container" role="banner">
+    <div>
+      <h1>Renma Taneo — Data Analyst/Software Engineer</h1>
+      <p id="tagline" aria-live="polite"></p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+    <img src="assets/images/taneo.jpg" alt="Portrait of Renma" class="avatar">
+  </header>
+
+  <main class="container" role="main">
+    <section id="about" class="card section">
+      <h2>About</h2>
+      <div class="grid-2">
+        <div>
+          <p><strong>Interests:</strong> Analyzing data, creating websites.</p>
+          <p><strong>Inspiration:</strong> Inclusive design for Filipino audiences and clean, modular architecture.</p>
+          <p><strong>Motto:</strong> “Clarity, accessibility, and delight—every commit earns its keep.”</p>
+        </div>
+        <div>
+          <p><strong>Strengths:</strong> Data Analyst, collaborative workflows.</p>
+          <p><strong>Weaknesses:</strong> Over-polishing; actively countered by scoped sprints and definition-of-done.</p>
+          <p><strong>Talents:</strong> Clear documentation, Public Speaking</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="card section">
+      <h2>Technical skills</h2>
+      <p><strong>Languages:</strong> PHP, Basic JavaScript, HTML, Python, Css</p>
+      <p><strong>Frameworks & UI:</strong> Bootstrap, Tailwind</p>
+      <p><strong>Databases:</strong> MySQL/MariaDB</p>
+      <p><strong>Practices:</strong> Modular architecture, role-based access, accessibility-first design</p>
+    </section>
+
+    <section id="projects" class="projects section" aria-label="Projects">
+      <div class="card">
+        <h3>Takoyaki Restaurant Website</h3>
+        <p><strong>Description:</strong> A website for a Takoyaki Restaurants to use, in order to reach online customers.</p>
+        <p><strong>Stack:</strong> HTML, CSS.</p>
+        <img src="assets/images/takoyaki_resto.png" alt="Demo of the WCAG audit extension running checks" class="project-media">
+      </div>
+      <div class="card">
+        <h3>Ember and Oak Restaurant Web</h3>
+        <p><strong>Description:</strong> A website for a Restaurant who offers a lot of dish to their online customers</p>
+        <p><strong>Stack:</strong> HTML, CSS, JQuery.</p>  
+        <img src="assets/images/ember_oak.png " alt="Screenshot of the resume CMS dashboard" class="project-media">
+      </div>
+      <div class="card">
+        <h3>Fiverr Clone</h3>
+        <p><strong>Description:</strong> A clone of fiverr website that looks for a job or a client.</p>
+        <p><strong>Stack:</strong> PHP, MySQL, Bootstrap CSS.</p>
+                <img src="assets/images/fiverr_clone.png" alt="Interactive preview of UI components" class="project-media">
+      </div>
+    </section>
+
+    <section id="education" class="card section">
+      <h2>Education</h2>
+      <p><strong>BSCS:</strong> Emilio Aguinaldo College – Cavite, expected 2026</p>
+      <p><strong>SHS graduate:</strong> Bucal National Integrated School, 2022</p>
+      <p><strong>Membership:</strong> A member of Junior Philippine Computer Science Society</p>
+    </section>
+
+    <section id="contact" class="card section">
+      <h2>Contact</h2>
+      <p><strong>Email:</strong> renmataneo@gmail.com</p>
+      <p><strong>GitHub:</strong> github.com/renmaaa</p>
+      <p><strong>LinkedIn:</strong> www.linkedin.com/in/renma-taneo</p>
+    </section>
+  </main>
+
+  <footer>© 2025 Renma — All rights reserved</footer>
+
+  <script>
+    // Theme toggle with aria-pressed
+    const btn = document.getElementById('theme-toggle');
+    btn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    });
+    // Persist theme
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      document.body.classList.add('dark');
+      btn.setAttribute('aria-pressed', 'true');
+    }
+
+    // Typing effect (respect reduced motion)
+    const text = "Building accessible, delightful systems for the modern web.";
+    let i = 0;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function type() {
+      if (i < text.length) {
+        document.getElementById("tagline").textContent += text.charAt(i);
+        i++;
+        setTimeout(type, prefersReduced ? 0 : 50);
+      }
+    }
+    type();
+
+    // Scroll fade-in
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('visible'));
+    }, { rootMargin: '0px 0px -10% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
